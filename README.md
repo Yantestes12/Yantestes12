@@ -1,59 +1,49 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3a5f,100:00D9FF&height=120&section=header"/>
+# Yan de Oliveira Ferreira
 
-<div align="center">
+**Engenheiro de Software Full-Stack · Sistemas Críticos, SQL & IA Aplicada**  
+Portfólio & Console de Arquitetura: **[yanoliveira.com.br](https://yanoliveira.com.br)** · **[yanoliveira.com.br/arquitetura](https://yanoliveira.com.br/arquitetura)** · Currículo 1p (PDF): **[yanoliveira.com.br/cv.pdf](https://yanoliveira.com.br/cv.pdf)**
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&pause=1000&color=00D9FF&center=true&vCenter=true&width=500&lines=Yan+de+Oliveira+Ferreira;Automation+Specialist;n8n+%7C+APIs+%7C+Integra%C3%A7%C3%B5es" alt="Typing SVG" />
-
-<img width="25%" src="https://ivanilsodasilva.github.io/read-me/assets/sticker.gif"/>
-
-</div>
+Desenvolvo e sustento aplicações web, motores transacionais e integrações determinísticas de IA em **TypeScript (Node.js, React, Next.js)**, **Python** e **PostgreSQL**, hoje em operação diária para **mais de 85.000 pessoas** em ambientes Linux, Docker, AWS e Google Cloud.
 
 ---
 
-## Sobre mim
+### Repositório de Referência & Engenharia de Software
 
-```python
-yan = {
-    "localização": "Campos dos Goytacazes – RJ 🇧🇷",
-    "foco":        ["Automação", "Integração de Sistemas", "IA Aplicada"],
-    "stack":       ["n8n", "APIs REST", "RabbitMQ", "Azure", "SQL", "Linux"],
-    "contato":     "yanargentina21@gmail.com"
-}
-```
+- **[Yantestes12/distributed-patterns-ts](https://github.com/Yantestes12/distributed-patterns-ts)** [![CI](https://github.com/Yantestes12/distributed-patterns-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/Yantestes12/distributed-patterns-ts/actions/workflows/ci.yml)  
+  Arquitetura Hexagonal (*Ports & Adapters*) em TypeScript estrito com motor SQLite B-Tree nativo, 98% de cobertura de testes (`Vitest` + `Supertest`) e validação E2E em navegador real (`Playwright`):
+  - **Idempotência + Transactional Outbox + Dead Letter Queue:** gravação atômica de eventos de pagamento, trava `SHA-256` contra adulteração de payload (`409 Conflict`), *exponential backoff* e replay de DLQ.
+  - **Lookup SQL Determinístico + Evals Anti-Alucinação:** resolução por índice B-Tree composto validado via `EXPLAIN QUERY PLAN` e suíte automatizada barrando SKUs fabricados ou desvio de preço.
+  - **Benchmark Keyset (`WHERE id > ?`) vs. `OFFSET` + Tracing:** comparação reproduzível de paginação profunda e propagação de spans `X-Trace-Id`.
 
----
+### Architecture Decision Records (ADRs)
 
-## Stack
-
-<div align="center">
-
-![n8n](https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0089D6?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-
-</div>
+1. **[ADR 0001: Lookup SQL Determinístico vs. RAG Vetorial Puro (+100.000 SKUs)](https://github.com/Yantestes12/distributed-patterns-ts/blob/main/docs/adr/0001-lookup-sql-deterministico-em-catalogo-100k-skus.md)**
+2. **[ADR 0002: Lock SHA-256 + Transactional Outbox + Dead Letter Queue em Webhooks](https://github.com/Yantestes12/distributed-patterns-ts/blob/main/docs/adr/0002-idempotencia-transactional-outbox-e-dlq-em-webhooks.md)**
+3. **[ADR 0003: Paginação Keyset e Sincronia por Watermark SQL em Listagens Grandes](https://github.com/Yantestes12/distributed-patterns-ts/blob/main/docs/adr/0003-paginacao-keyset-e-sincronia-por-watermark-sql.md)**
 
 ---
 
-## Contato
+### Sistemas em Produção (Métricas Auditáveis)
 
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-yan--dev-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yan-dev)
-[![Gmail](https://img.shields.io/badge/Gmail-yanargentina21@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:yanargentina21@gmail.com)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-(22)_99798--4140-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/5522997984140)
-
-</div>
+| Sistema | Escopo Técnico | Escala Real |
+| :--- | :--- | :--- |
+| **Plataforma Integra & 4 Portais Federais** | React, TypeScript, Node.js, PostgreSQL, RabbitMQ, RBAC multi-setor, triggers SQL de reserva, geração de 78 modelos DOCX/PDF/XLSX e sincronia entre abas via watermarks SQL. | **62 rotas**, **88 núcleos**, **+38.000 cadastros** |
+| **Assistente Técnico Tintas MC (WhatsApp Oficial)** | Qualificação de superfície/acabamento e consulta determinística em PostgreSQL para eliminar alucinação de código SKU, rendimento e preço. | **+100.000 SKUs** indexados |
+| **Plataforma Transacional Desafio 16 Dias** | Concepção solo ponta a ponta: webhooks idempotentes de pagamento, fila assíncrona de liberação de acesso e banco relacional sob picos simultâneos. | **+16.000 usuárias** ativas |
+| **Infraestrutura & Automação Distribuída** | Containers Docker, Traefik SSL, Linux Debian, AWS EC2, GCP, observabilidade ativa e orquestração em `n8n` Queue Mode + Redis. | **+240 workflows** ativos |
 
 ---
 
-<div align="center">
-<img src="https://raw.githubusercontent.com/Yantestes12/Yantestes12/output/github-contribution-grid-snake-dark.svg" alt="snake animation"/>
-</div>
+### Stack Principal & Certificações
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:1e3a5f&height=80&section=footer"/>
+- **Backend & Arquitetura:** TypeScript, Node.js, Python, APIs REST, Arquitetura Hexagonal, Webhooks Idempotentes, Transactional Outbox, RabbitMQ, Redis.
+- **Banco de Dados:** PostgreSQL, SQLite, Modelagem Relacional, Índices Compostos, `EXPLAIN`, Paginação Keyset, Migrations e Constraints.
+- **Frontend:** React, Next.js (SSR/CSR), TypeScript, HTML5, CSS3, Acessibilidade e Design Systems.
+- **Qualidade & DevOps:** `Vitest`, `Supertest`, `Playwright`, CTFL / ISTQB, GitHub Actions CI/CD, Docker, Linux, AWS Cloud Practitioner, Microsoft Azure Fundamentals (AZ-900).
+
+### Contato Direto (Assíncrono)
+
+- **Portfólio:** [yanoliveira.com.br](https://yanoliveira.com.br)
+- **LinkedIn:** [linkedin.com/in/yan-dev](https://www.linkedin.com/in/yan-dev/)
+- **E-mail:** [yanargentina21@gmail.com](mailto:yanargentina21@gmail.com)
+- **WhatsApp:** [+55 (22) 99798-4140](https://wa.me/5522997984140)
